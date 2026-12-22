@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>مدیریت قرض‌ها</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#2563eb">
+
 </head>
 <body>
 
@@ -156,5 +159,15 @@
   
   
   <script src="script.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .then(() => console.log("Service Worker Registered"))
+        .catch((err) => console.error("SW Error:", err));
+    });
+  }
+</script>
+
 </body>
 </html>
