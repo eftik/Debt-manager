@@ -1,10 +1,12 @@
-const CACHE_NAME = "debt-tracker-v1";
+const CACHE_NAME = "debt-tracker-v2";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
-  "./manifest.json"
+  "./manifest.json",
+  "./icon-192.png"
+  "./icon-512.png"
 ];
 
 // ۱. ذخیره فایل‌ها در حافظه کش هنگام نصب
