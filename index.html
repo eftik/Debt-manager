@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مدیریت قرض‌ها</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- بخش بالایی و خلاصه حساب -->
+    <header class="app-header">
+      <h1>دفترچه مدیریت قرض‌ها</h1>
+      <div class="summary-box">
+        <span>مجموع کل باقی‌مانده:</span>
+        <strong id="total-remaining">۰ افغانی</strong>
+      </div>
+      <div class="action-buttons">
+          <button id="open-debt-modal-btn" class="btn btn-primary">+ ثبت قرض جدید</button>
+          <button id="open-payment-modal-btn" class="btn btn-success">+ ثبت پرداخت مشتری</button>
+           <button id="export-csv-btn" class="btn btn-secondary">پشتیبان اکسل</button>
+           <button id="import-csv-btn" class="btn btn-secondary">بازیابی اکسل</button>
+           <input type="file" id="csv-file-input" accept=".csv" class="hidden">
+
+       </div>
+
+    </header>
+
+    <!-- جستجو -->
+    <section class="search-section">
+      <input type="text" id="search-input" placeholder="جستجوی نام یا شماره تماس مشتری...">
+    </section>
+
+    <!-- لیست قرض‌داران -->
+    <main id="debtors-list" class="debtors-list">
+      <!-- نمونه کارت مشتری (این بخش با جاوااسکریپت پر می‌شود) -->
+       <div class="debtor-card">
+          
+        <div class="card-header">
+          <div>
+            <h3 class="debtor-name">احمد محمودی</h3>
+            <p class="debtor-phone">۰۷۹۹۱۲۳۴۵۶</p>
+          </div>
+          <span class="debtor-date">۱۴۰۵/۰۹/۳۰</span>
+        </div>
+
+        <p class="debtor-desc">بابت خرید اجناس دکان</p>
+
+        <div class="amounts-grid">
+          <div class="amount-item">
+          <small>کل قرض:</small>
+          <span>۱۰,۰۰۰</span>
+        </div>
+          <div class="amount-item">
+          <small>پرداخت شده:</small>
+          <span class="text-paid">۴,۰۰۰</span>
+        </div>
+          <div class="amount-item">
+            <small>باقی‌مانده:</small>
+            <strong class="text-remaining">۶,۰۰۰</strong>
+          </div>
+        </div>
+
+      <!-- بخش تاریخچه پرداخت‌ها (باز و بسته شونده) -->
+      <details class="payment-history">
+    <summary class="history-toggle">مشاهده تاریخچه پرداخت‌ها (۲)</summary>
+    <ul class="history-list">
+      <li class="history-item">
+        <div class="history-info">
+          <span class="history-date">۱۴۰۵/۱۰/۰۲</span>
+          <small class="history-desc">پرداخت قسط اول</small>
+        </div>
+        <span class="history-amount">+ ۲,۵۰۰</span>
+      </li>
+      <li class="history-item">
+        <div class="history-info">
+          <span class="history-date">۱۴۰۵/۱۰/۱۰</span>
+          <small class="history-desc">پرداخت نقدی</small>
+        </div>
+        <span class="history-amount">+ ۱,۵۰۰</span>
+      </li>
+    </ul>
+  </details>
+    </main>
+
+  </div>
+  
+
+  <!-- پاپ‌آپ (مودال) ثبت قرض جدید -->
+  <div id="add-debt-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>ثبت قرض جدید</h2>
+        <button type="button" class="close-btn" data-close="add-debt-modal">&times;</button>
+      </div>
+      <form id="add-debt-form">
+        <div class="form-group">
+          <label for="debtor-name">نام مشتری *</label>
+          <input type="text" id="debtor-name" required placeholder="نام کامل را وارد کنید">
+        </div>
+        <div class="form-group">
+          <label for="debt-amount">مبلغ کل قرض *</label>
+          <input type="text" inputmode="numeric" id="debt-amount" required placeholder="مثلاً: 5000">
+        </div>
+        <div class="form-group">
+          <label for="debtor-phone">شماره تماس</label>
+          <input type="tel" id="debtor-phone" placeholder="07XXXXXXXX">
+        </div>
+        <div class="form-group">
+          <label for="debt-date">تاریخ *</label>
+          <input type="text" id="debt-date" required placeholder="مثلاً: ۱۴۰۵/۰۹/۳۰">
+        </div>
+        <div class="form-group">
+          <label for="debt-desc">توضیحات</label>
+          <textarea id="debt-desc" rows="2" placeholder="معلومات اضافی..."></textarea>
+        </div>
+        <button type="submit" id="save-debt" class="btn btn-primary full-width">ذخیره قرض</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- پاپ‌آپ (مودال) ثبت پرداخت مشتری -->
+  <div id="payment-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>ثبت پرداخت مشتری</h2>
+        <button type="button" class="close-btn" data-close="payment-modal">&times;</button>
+      </div>
+      <form id="payment-form">
+        <div class="form-group">
+            <label for="select-customer">انتخاب یا جستجوی مشتری *</label>
+            <input type="text" id="modal-customer-search" placeholder="جستجوی نام یا شماره تماس..." style="margin-bottom: 8px;">
+            <select id="select-customer" required>
+                <option value="">-- مشتری را انتخاب کنید --</option>
+            </select>
+        </div>
+
+        
+        <div class="form-group">
+          <label for="payment-amount">مبلغ پرداختی *</label>
+          <input type="text" inputmode="numeric" id="payment-amount" required placeholder="مبلغی که پرداخت کرده است">
+        </div>
+        <div class="form-group">
+          <label for="payment-date">تاریخ پرداخت *</label>
+          <input type="text" id="payment-date" required placeholder="مثلاً: ۱۴۰۵/۱۰/۰۱">
+        </div>
+        <div class="form-group">
+          <label for="payment-desc">توضیحات</label>
+          <textarea id="payment-desc" rows="2" placeholder="مثلاً: پرداخت قسط اول"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success full-width">ثبت پرداخت</button>
+      </form>
+    </div>
+  </div>
+  
+  
+  <script src="script.js"></script>
+</body>
+</html>
