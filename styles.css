@@ -6,9 +6,9 @@
 }
 
 body {
-  background-color: #f3f4f6;
-  color: #1f2937;
-  padding: 16px;
+  background-color: #18202c; /* پس‌زمینه تیره ملایم (نه کاملاً سیاه) */
+  color: #e2e8f0;
+  padding: 16px 16px 40px 16px;
   line-height: 1.6;
 }
 
@@ -23,10 +23,11 @@ body {
 
 /* بخش هدر و خلاصه */
 .app-header {
-  background: #ffffff;
+  background: #232d3f;
   padding: 20px;
   border-radius: 16px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid #334155;
   margin-bottom: 16px;
   text-align: center;
 }
@@ -34,12 +35,12 @@ body {
 .app-header h1 {
   font-size: 1.4rem;
   margin-bottom: 14px;
-  color: #111827;
+  color: #f8fafc;
 }
 
 .summary-box {
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  background: #1e3a5f;
+  border: 1px solid #2b5485;
   padding: 14px 16px;
   border-radius: 10px;
   margin-bottom: 16px;
@@ -50,12 +51,12 @@ body {
 
 .summary-box span {
   font-size: 0.95rem;
-  color: #1e40af;
+  color: #93c5fd;
   font-weight: bold;
 }
 
 .summary-box strong {
-  color: #1d4ed8;
+  color: #60a5fa;
   font-size: 1.25rem;
 }
 
@@ -92,24 +93,24 @@ body {
 
 .btn-primary {
   background-color: #2563eb;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
 }
 
 .btn-success {
   background-color: #059669;
-  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 2px 6px rgba(5, 150, 105, 0.35);
 }
 
 .btn-secondary {
-  background-color: #f8fafc;
-  color: #334155;
-  border: 1px solid #cbd5e1;
+  background-color: #2d3748;
+  color: #e2e8f0;
+  border: 1px solid #4a5568;
   font-size: 0.85rem;
   padding: 10px;
 }
 
 .btn-secondary:hover {
-  background-color: #f1f5f9;
+  background-color: #374151;
 }
 
 .full-width {
@@ -125,16 +126,21 @@ body {
 .search-section input {
   width: 100%;
   padding: 12px 14px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #334155;
   border-radius: 10px;
   font-size: 0.95rem;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  background: #232d3f;
+  color: #f8fafc;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.search-section input::placeholder {
+  color: #94a3b8;
 }
 
 .search-section input:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #3b82f6;
 }
 
 /* کارت‌های مشتریان */
@@ -145,11 +151,12 @@ body {
 }
 
 .debtor-card {
-  background: #ffffff;
+  background: #232d3f;
   padding: 16px;
   border-radius: 14px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-  border-right: 4px solid #2563eb;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  border: 1px solid #334155;
+  border-right: 4px solid #3b82f6;
 }
 
 .card-header {
@@ -161,12 +168,12 @@ body {
 
 .debtor-name {
   font-size: 1.1rem;
-  color: #111827;
+  color: #f8fafc;
 }
 
 .debtor-phone {
   font-size: 0.85rem;
-  color: #6b7280;
+  color: #94a3b8;
   margin-top: 2px;
 }
 
@@ -179,10 +186,11 @@ body {
 
 .debtor-date {
   font-size: 0.8rem;
-  background: #f3f4f6;
+  background: #18202c;
   padding: 3px 8px;
   border-radius: 6px;
-  color: #4b5563;
+  color: #cbd5e1;
+  border: 1px solid #334155;
 }
 
 .icon-buttons {
@@ -205,45 +213,47 @@ body {
 }
 
 .edit-btn {
-  background-color: #fef3c7;
-  color: #b45309;
+  background-color: #451a03;
+  color: #fbbf24;
+  border: 1px solid #78350f;
 }
 
 .delete-btn {
-  background-color: #fee2e2;
-  color: #dc2626;
+  background-color: #450a0a;
+  color: #f87171;
+  border: 1px solid #7f1d1d;
 }
 
 .debtor-desc {
   font-size: 0.9rem;
-  color: #4b5563;
+  color: #cbd5e1;
   margin-bottom: 12px;
 }
 
 .amounts-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: #f9fafb;
+  background: #18202c;
   padding: 10px;
   border-radius: 10px;
   text-align: center;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #334155;
 }
 
 .amount-item small {
   display: block;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #94a3b8;
   margin-bottom: 2px;
 }
 
 .text-paid {
-  color: #059669;
+  color: #34d399;
   font-weight: bold;
 }
 
 .text-remaining {
-  color: #dc2626;
+  color: #f87171;
   font-size: 1.05rem;
 }
 
@@ -251,7 +261,7 @@ body {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(15, 23, 42, 0.75);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -264,12 +274,13 @@ body {
 }
 
 .modal-content {
-  background: #ffffff;
+  background: #232d3f;
   width: 100%;
   max-width: 450px;
   padding: 20px;
   border-radius: 14px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #334155;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
 .modal-header {
@@ -277,12 +288,13 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 16px;
-  border-bottom: 1px solid #e5e7eb;
+  border-bottom: 1px solid #334155;
   padding-bottom: 10px;
 }
 
 .modal-header h2 {
   font-size: 1.15rem;
+  color: #f8fafc;
 }
 
 .close-btn {
@@ -290,7 +302,11 @@ body {
   border: none;
   font-size: 1.5rem;
   cursor: pointer;
-  color: #6b7280;
+  color: #94a3b8;
+}
+
+.close-btn:hover {
+  color: #f8fafc;
 }
 
 .form-group {
@@ -302,7 +318,7 @@ body {
   font-size: 0.9rem;
   margin-bottom: 4px;
   font-weight: bold;
-  color: #374151;
+  color: #cbd5e1;
 }
 
 .form-group input,
@@ -310,29 +326,31 @@ body {
 .form-group textarea {
   width: 100%;
   padding: 10px;
-  border: 1px solid #d1d5db;
+  border: 1px solid #334155;
   border-radius: 8px;
   font-size: 0.95rem;
+  background: #18202c;
+  color: #f8fafc;
 }
 
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
   outline: none;
-  border-color: #2563eb;
+  border-color: #3b82f6;
 }
 
 /* بخش تاریخچه پرداخت‌ها داخل کارت */
 .payment-history {
   margin-top: 12px;
-  border-top: 1px dashed #e5e7eb;
+  border-top: 1px dashed #334155;
   padding-top: 10px;
 }
 
 .history-toggle {
   font-size: 0.85rem;
   font-weight: bold;
-  color: #2563eb;
+  color: #60a5fa;
   cursor: pointer;
   user-select: none;
   list-style: none;
@@ -364,8 +382,8 @@ body {
 }
 
 .history-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: #18202c;
+  border: 1px solid #334155;
   border-radius: 8px;
   padding: 8px 10px;
   display: flex;
@@ -381,22 +399,21 @@ body {
 .history-date {
   font-size: 0.8rem;
   font-weight: bold;
-  color: #374151;
+  color: #e2e8f0;
 }
 
 .history-desc {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: #94a3b8;
 }
 
 .history-amount {
   font-size: 0.9rem;
   font-weight: bold;
-  color: #059669;
+  color: #34d399;
   direction: ltr;
 }
 
 .history-amount.is-debt {
   color: #f87171;
 }
-
