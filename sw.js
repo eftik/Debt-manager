@@ -1,11 +1,11 @@
-const CACHE_NAME = "debt-tracker-v5";
+const CACHE_NAME = "debt-tracker-v6";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
   "./style.css",
   "./script.js",
   "./manifest.json",
-  "./icon-192.png"
+  "./icon-192.png",
   "./icon-512.png"
 ];
 
